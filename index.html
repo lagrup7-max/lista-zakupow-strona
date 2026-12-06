@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Lista zakupów</title>
+<meta name="theme-color" content="#1f7a4d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zakupy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 1rem; max-width: 32rem; margin-inline: auto; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+  h2 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
+  p, li { font-size: 1.05rem; line-height: 1.4; }
+  ol { padding-left: 1.3rem; }
+  input { font-size: 1rem; padding: .7rem; width: 100%; box-sizing: border-box; margin: .5rem 0; border: 1px solid #999; border-radius: .5rem; }
+  button { font-size: 1rem; padding: .7rem 1.1rem; border: 0; border-radius: .5rem; background: #1f7a4d; color: #fff; }
+  button.cichy { background: #eee; color: #1a1a1a; }
+  #status { padding: .8rem; border-radius: .5rem; background: #eef6f1; }
+  #status.blad { background: #fdecea; color: #8a1c13; }
+  .pasek { display: flex; gap: .6rem; margin-bottom: 1rem; }
+  .pasek input { margin: 0; flex: 1; }
+  button:disabled { opacity: .5; }
+  #offline { padding: .8rem; border-radius: .5rem; background: #fff4d6; color: #5c4400; }
+  #info-listy { color: #8a1c13; }
+  #pozycje { list-style: none; padding: 0; margin: 0; }
+  #pozycje li { padding: .5rem .2rem; border-bottom: 1px solid #e5e5e5; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  #pozycje button.usun { padding: .5rem .8rem; grid-row: 1; grid-column: 2; }
+  #wyczysc { margin-bottom: .6rem; }
+  #pozycje label { display: flex; align-items: center; gap: .8rem; }
+  #pozycje input[type=checkbox] { width: 1.5rem; height: 1.5rem; margin: 0; flex: none; }
+  #pozycje .kupione .nazwa { text-decoration: line-through; color: #888; }
+  #pozycje .meta { display: block; grid-column: 1; margin-left: 2.3rem; font-size: .8rem; color: #666; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 3rem; font-size: .85rem; color: #666; }
+</style>
+</head>
+<body>
+<h1>Lista zakupów</h1>
+<p id="status" role="status" hidden></p>
+
+<section id="logowanie" hidden>
+  <h2>Połącz z listą</h2>
+  <label for="klucz">Klucz dostępu</label>
+  <input id="klucz" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="wklej klucz od właściciela listy">
+  <button id="zaloguj" type="button">Połącz</button>
+  <h2>Jak dołączyć (raz na telefon)</h2>
+  <ol>
+    <li>Najpierw dodaj stronę do ekranu głównego (iPhone: Udostępnij, „Dodaj do ekranu początkowego"). Ikona ma osobną pamięć.</li>
+    <li>Otwórz aplikację z ikony „Zakupy".</li>
+    <li>Wklej klucz w polu powyżej i kliknij „Połącz".</li>
+  </ol>
+</section>
+
+<section id="zalogowany" hidden>
+  <p id="offline" role="status" hidden></p>
+  <div class="pasek">
+    <button id="odswiez" type="button">Odśwież</button>
+    <button id="wyloguj" type="button" class="cichy">Wyloguj</button>
+  </div>
+  <div class="pasek">
+    <input id="nowa" type="text" maxlength="100" placeholder="Co kupić?" autocomplete="off" enterkeyhint="done" aria-label="Nowa pozycja">
+    <button id="dodaj" type="button">Dodaj</button>
+  </div>
+  <p id="info-listy" role="status" hidden></p>
+  <button id="wyczysc" type="button" class="cichy" hidden>Wyczyść kupione</button>
+  <ul id="pozycje"></ul>
+</section>
+
+<footer>wersja 7 (krok 7: odświeżanie i tryb offline)</footer>
+<script src="app.js?v=7"></script>
+</body>
+</html>
