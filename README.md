@@ -41,4 +41,4 @@ Aplikacja pokazuje ostatnią pobraną listę z napisem „Bez połączenia". To 
 
 - Lista leży w prywatnym repozytorium `pilotaz-lista-zakupow`, w pliku `dane/lista.json`. Klucz musi mieć w tym repozytorium uprawnienie „Contents: Read and write".
 - W tym publicznym repozytorium nigdy nie ma kluczy ani danych listy.
-- Testy: `node tests/krok1.mjs` ... `node tests/krok7.mjs` i `node tests/wersja.mjs` (potrzebny Playwright).
+- Testy: `node tests/krok1.mjs` ... `node tests/krok7.mjs`, `node tests/krok9.mjs` i `node tests/wersja.mjs` (potrzebny Playwright).
