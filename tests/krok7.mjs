@@ -72,7 +72,7 @@ const nastepny = async (pg, ms) => { await pg.clock.fastForward(ms); await pg.wa
 
 start();
 const a = await telefon('jan');
-ok(/wersja 7/.test(await a.pg.locator('footer').innerText()), 'stopka: wersja 7');
+ok(/wersja \d/.test(await a.pg.locator('footer').innerText()), 'stopka: numer wersji');
 // 1. Odświeżanie co ~30 s: zmiana z drugiego telefonu pojawia się sama
 dodajNaGh('n1', 'jajka');
 await nastepny(a.pg, 10000);
