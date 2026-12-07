@@ -42,3 +42,5 @@ Aplikacja pokazuje ostatnią pobraną listę z napisem „Bez połączenia". To 
 - Lista leży w prywatnym repozytorium `pilotaz-lista-zakupow`, w pliku `dane/lista.json`. Klucz musi mieć w tym repozytorium uprawnienie „Contents: Read and write".
 - W tym publicznym repozytorium nigdy nie ma kluczy ani danych listy.
 - Testy: `node tests/krok1.mjs` ... `node tests/krok7.mjs`, `node tests/krok9.mjs` i `node tests/wersja.mjs` (potrzebny Playwright).
+- Zasada bezpieczeństwa: na koncie `lagrup7-max` nie publikuj innych stron GitHub Pages z cudzym kodem. Wszystkie strony Pages tego konta mają wspólny adres `lagrup7-max.github.io`, więc obca strona mogłaby odczytać klucz zapisany w przeglądarce.
+- Wydania mają znaczniki git (`v1.0` itd.). Powrót do poprzedniej wersji opisuje `docs/UTRZYMANIE.md` w repozytorium danych.
